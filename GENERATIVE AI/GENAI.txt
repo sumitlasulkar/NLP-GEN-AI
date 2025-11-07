@@ -1,0 +1,19 @@
+Generative ai : Ai which can generate new content
+Language model: AI model can predict next words
+Transformers: GPT, BERT, GEMINI models
+Language models: when neural network is large then used in Large Language model 
+    neural networks which predict next set of words
+Large Language models : Language models trained on very large data
+    chatgpt use gpt model which is LLM
+    based on data only
+Reinforcment learning with human feedback:
+    prediction of human should be in formal Language it should not be toxic
+    to teach modelss to not use toxic language these is donr
+Embeddings: numeric presentation of text in form of a vector such that we can capture meaning of that text
+Vector database: semantic search- not searching by name understand by context
+    sementic search is done by embedding
+    locality sensitivity Hashing: used to to faster search by doing Embeddings
+Retrival Augmented Generation:
+    you take question from user then LLM refer to database to pull answer using rag
+Tools for gen ai:
+    

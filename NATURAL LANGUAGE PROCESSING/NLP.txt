@@ -1,0 +1,211 @@
+Natural Language Processing:
+    subfield of linguistics, computer science, artificial intelligence concerned with interactions between computers and human language, in particular how to program computers to process and analyze large amounts of natural language data
+    AI + Human Language + computer science
+    Applications:
+        contextual Advertisments
+        email clients - spam filtering, smaart reply
+        social media
+        search engines
+        chatbots
+    common NLP tasks:
+        Text document classification
+        sentiment analysis
+        information retrival
+        parts of speech tagging
+        language detection and machine translation
+        conversial agents
+        knowledge graph and QA systems
+        Text sumarization
+        Topic modeling
+        Text Generation
+        spell checking and grammer correction
+        text passing
+        speech to text
+    Approaches to NLP:
+        Heuristic methods -> machine learning -> deep learning
+    challanges:
+        ambiguity -> contextual words -> colloquialisms and slang -> synonyms -> irony,sacasma and total diff -> spelling errors -> creativity -> diversirty
+
+NLP Pipeline:
+    set of steps to build NLP software
+    Data Acquistion -> Text Preparation (Text cleanup -> Basic preprocessing -> advanced preprocessing) -> Feature Engineering -> modeling (model building -> evaluation) -> deployment(deployment -> monitoring -> Model update)
+    ---> not universal
+    ---> deep learning pipelines are slightly diffrent
+    ---> non linear
+    1. Data Acquistion: taking data for process Pipeline
+        data available to our server / data available to others server / data not available
+        1.table                         1.use public dataset            1.use Heuristic approches
+        2.database                      2.web scraping(beautiful sup)   2.collect data
+            Data fetch                  3.API(Rapid API)                3.more processing
+        3.less data                     4.pdf
+            Data augmentation           5.image
+            - synonyms                  6.Audio/ video
+            - bigraph
+            - back translate
+            - add noise
+    2. Text Preparation:  Preparation of data for NLP pipeline
+        Text Cleanup         ->   Basic Text preprocessing   ->  Advanced Text preprocessing
+        1.clean html tagging      1.Basic                        1.parts of speech tagging                
+        2.convert emojis            Tokenizaation                2.parsing
+        3.spelling checks               sentence                 3.corefrence resolution
+                                        word
+                                  2.optional
+                                    Stop word removal
+                                    stemming
+                                    removing digits
+                                    removing punctuations
+                                    lower or upper case 
+                                    language detection
+    3. Feature Engineering :  extracting input columns from data and converting into numbers
+        Machine learning problem    /   Deep learing problem
+        1. features created by us      1. no need for features creation
+        2. then processing             2. automatic feature Generation
+        3. easy to define              3. hard to definee
+        4. not always perfect          4. we dont understand it 
+        5. more work                   5. less work
+    5. Modeling : we get data now apply algorithms and models
+        Modelling                               ->   Evaluation
+            (based on:                               checks model performance
+            amount of data                              1.intrinsic(model centric)
+            Nature of problem)                          2.extrinsic(buisness centric)
+            1. Heuristic methods(less data)
+            2. ML approches(more data)
+            3. DL approches(too much data)
+            4. Cloud APIs(if possible)
+    6. Deployment : deploying a NLP model
+        Deploy               -> monitoring           -> update
+        1.API(microservice)     1.softwares(graph)      
+        2.chatot
+
+Textpreprocessing:
+    Lowercase: cause python is case sensetive it treats lower case and uppercase words diffrent
+    Remove HTML tags: make confusion cause we never need we only need data in it
+    Remove URLs : no contribution in data processing
+    Remove punctuations: it considers symbols as word making confusion
+    chat word treatment: shortcuts convert into real words during chatgpt
+    spelling correction: correct wrong spellings
+    Removing Stop words: words like a, an, the nonuseful in sentence
+    Handling emojis: emojis not understand to machine
+    Tokenizaation: process of breaking data into smaller parts
+                   para to sentence
+                   sentence to word(word tokenize)
+                   handling prefix, suffix, infix, exception
+    stemming: process of reducing an inflection
+              like from walked, walking to walk
+              use in information retrival
+              better done by lametization
+
+Feature Engineering(Text Representation)(Text vectorization):
+    converting text into numbers
+    feature extraction: making numbers from text
+    corpus: combination of all words in dataset
+    vocubulary: unique words in corpus
+    document: each column or unit in document
+    word: normal words
+    1. One Hot Encoading:
+        conert each word into v dimentional vector, where v is no.of unique words in dataset
+        and after combine vector to get document
+        intutive, easy to implement, not use in current word
+        disadvantage: sparcity, overfitting, unconsistency in data, problem when data come out of vocubularity, no capturing of semantic meaning
+    2. Bag of words:
+        used when text classification problems
+        create vocubulatory v, i.e unique words from corpus
+        take every document, find how many time a single word come in document
+        convert every document in vector using no. of occurence of word in document
+        category of sentence: same type of words with same frequency
+        order of words, context(semntic) does not matter
+        here out of vocubulary problem is solved
+        simple and intitutive, capture semantic meaning in smaller percent
+        disadvantage: sparcity, overfitting, out of vocubulary words are ignored so it makes problem, ordering of word does not maintain so meaning of sentence is changed
+    3. Bag of N-grams:
+        combination of many words is considered as vocubulatory
+        words should be in sequence
+        unigram - 1 word only - Bag of words
+        bigram - 2 words together
+        tigram - 3 words together and so on
+        create vector of no. of groups of words i.e vocubulatory for every document
+        better capture of semantic meaning, more grams more good meaning
+        intitutive, easy to implement
+        disadvantage: slow down algorithm as no. of features are more, out of vocubularity problem is not solved
+    4. Tf-Idf:
+        assign diffrent values to diffrent words
+        if words are more repeated in single document but comes very less in corpus then the word is very important to that document so more value givento that word
+        value assign to word = Term frequency * inverse document frequency (i.e tf * idf)
+        tf = no of occurence of word in document / total no. of words in document
+            more tf more occurence  (between 0  and 1)
+        idf = log(total no.of dovuments in corpus / no.of documents with word) + 1
+            more occurence of word in corpus less idf
+            more occurence of word in document more idf
+        used in information retrival systems like search engines
+        disadvantage: sparcity, out of vocubularity problem, large dimension for vocubularity, overfitting, no semantic meaning capture completely
+    5. custom features:
+        user defined features
+        hybrid features = custom + other features
+    6. word to vec:
+        word embeddings:  representation of words for text analysis, conversion of word into vector
+            1. frequency based : based on frequency counts(above)
+            2. prediction based: based on algorithm models (word to vec)
+        word embedding technique which converts word into collection of vectors
+        created by google
+        can give semantic meaning word, low dimension vectors are created here, it is a dense vector not a sparse vector, muvh accurate
+        use deep learning and neural networks
+        1.use with pretrained model 
+         2.use with model which we train
+        intution: create features depending on vocubularity then against each vocubularity assigns values
+        there are lots of vocubularity in world so not possible to create features manually so we use neural networks to create features
+        1. Cbow : continuous bag word to vec
+            we create one fake dummy problem we solve it  and get vector as byproduct
+            faster, for smaller data
+        2. skip-grah: second type of word to vec
+            reverse process of Cbow
+            target word input and context words are output
+            slower, for larger data
+        more data more better word to vec
+        also increase window size and no.of hidden layers
+
+Text Classification: 
+    make classess of input data (image, video, text)
+    1. using machine learning
+    2. using deep learning
+    -> binary -> multiclass -> multilabel
+    most used in NLP
+    Applications: gmail spam filtering 
+                customer support
+                sentiment analysis
+                language detection
+                fake news detection
+    Pipeline: data acquistion
+              text preprocessing
+              text vectorization
+              modeling
+              evaluation
+              deployment
+    Approaches: Heuristic approches
+                    if less data available
+                    creating own algorithm
+                    not use muvh now 
+                using API
+                    using built in solutions
+                    no need to develop solutions
+                    costly sometimes
+                using ML
+                    apply Bag of words or n grams or tfidf, word2vec
+                    apply naive bays algorithm or use Randomforest algorithm
+                using DL
+
+Part of Speech Tagging:
+    giving part of speech to words used in complex NLP projects
+    task of labelling each word in a sentence with its appropiate pos like noun, pronoun, verb, etc.
+    preprocessing technique
+    created using hidden markov model
+    Applications: Named entity recognization
+                  Question Answering systems
+                  word sense disambiguation
+                  chatbots
+    
+Name entity recognition: 
+    it detects entities
+    it detcts what the name is for example like tesla is car or scientist
+    Applications: searching, Recommendations, customer support
+    it extracts all entities
+Topic Modeling
